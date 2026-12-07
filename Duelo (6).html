@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duelo</title>
+<style>
+:root{--bg:#fff;--sf:#f3f3f5;--tx:#16161a;--mu:#6b6b76;--ac:#e5322d;--bd:#e2e2e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f12;--sf:#1b1b21;--tx:#f1f1f4;--mu:#9a9aa6;--bd:#2c2c35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f12;--sf:#1b1b21;--tx:#f1f1f4;--mu:#9a9aa6;--bd:#2c2c35;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.logo i{background:var(--ac);color:#fff;border-radius:7px;padding:1px 7px;font-style:normal}
+input,textarea,select{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%}
+#q{flex:1 1 200px;min-width:0;max-width:420px;margin:0 auto}
+#acc,#up{flex:none}
+@media(max-width:560px){.logo{flex:1}#q{order:5;flex-basis:100%;max-width:none}}
+.sw{width:28px;height:28px;padding:0;border:2px solid transparent}.sw.on{border-color:var(--tx)}
+.big2{width:84px!important;height:84px!important;font-size:32px!important}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;background:var(--sf);color:var(--tx);font-weight:600}
+button.p{background:var(--ac);color:#fff}button.on{background:var(--tx);color:var(--bg)}
+button:disabled{opacity:.5}
+nav{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+main{padding:4px 16px 40px;max-width:1280px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px 16px}
+.card{cursor:pointer}.th{aspect-ratio:16/9;width:100%;background:#000;border-radius:12px;object-fit:cover;display:block;pointer-events:none}
+.card h3{margin:8px 0 2px;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mu{color:var(--mu);font-size:13px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--ac);color:#fff;display:inline-grid;place-items:center;font-weight:700;flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.big{width:84px;height:84px;font-size:32px}
+#acc.accb{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;max-width:190px}
+#acc.accb .av{width:30px;height:30px;font-size:14px}
+#accn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{position:absolute;right:16px;top:100%;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:6px;display:grid;gap:4px;z-index:30;min-width:180px;box-shadow:0 6px 24px #0003}
+.menu button{text-align:left;border-radius:8px}
+.watch video{width:100%;max-height:70vh;background:#000;border-radius:12px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.box{background:var(--sf);border-radius:12px;padding:12px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;background:#0008;z-index:20;display:grid;place-items:center;padding:16px}
+.modal>div{background:var(--bg);border-radius:16px;padding:20px;width:100%;max-width:460px;display:grid;gap:12px}
+.empty{text-align:center;color:var(--mu);padding:60px 10px}
+.msg{color:var(--ac);font-size:13px}
+.vw{position:relative}.vw video{display:block}
+.ad{position:absolute;inset:0;z-index:2;border-radius:12px;color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.adb{background:#ffd400;color:#000;font-weight:800;font-size:12px;border-radius:4px;padding:1px 6px;align-self:flex-start}
+.adh{font-size:clamp(20px,4vw,34px);font-weight:800;margin-bottom:6px}
+.adf{display:flex;justify-content:space-between;align-items:center;gap:10px}.adf button{background:#fff;color:#000}
+.shorts{height:calc(100dvh - 150px);min-height:360px;max-width:420px;margin:8px auto;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:14px;background:#000}
+.sh{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
+.sh video{width:100%;height:100%;object-fit:contain;display:block}
+.sb{position:absolute;inset:0;pointer-events:none;color:#fff}.sb>*{pointer-events:auto}
+.ov{position:absolute;left:14px;right:80px;bottom:16px;text-shadow:0 1px 4px #000}
+.side{position:absolute;right:10px;bottom:16px;display:grid;gap:8px}.side button{padding:8px 12px;text-align:center;font-size:13px;line-height:1.2}
+.cbtn{padding:4px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="home"><i>D</i>uelo</div>
+  <input id="q" type="search" placeholder="Search videos">
+  <button id="acc"><span id="accav"></span><span id="accn">Sign up</span></button><button class="p" id="up">+ Upload</button><div id="menu"></div>
+</header>
+<nav><button id="tAll" class="on">Home</button><button id="tSh">Shorts</button><button id="tFol">Following</button><button id="tMine">My videos</button></nav>
+<main id="app"><div class="empty">Loading Duelo…</div></main>
+<div id="modal"></div>
+<script>
+(function(){
+var ADS=[{bg:"linear-gradient(135deg,#6a11cb,#2575fc)",h:"Duelo Premium",t:"Watch without interruptions."},{bg:"linear-gradient(135deg,#f7971e,#e5322d)",h:"Become a creator",t:"Upload your first Short today."},{bg:"linear-gradient(135deg,#11998e,#38ef7d)",h:"Your ad here",t:"Reach people watching on Duelo."}];
+var BASE=(function(){try{return location.href.split("#")[0]}catch(e){return""}})();
+/* ---- Local storage engine (no server, no login). Data lives in this browser. ---- */
+var LOCAL=(function(){
+  var DBN="duelo-v1",cols={},subs={},urls={},idb=null,bc=null,ready=null,memAssets={};
+  try{bc=new BroadcastChannel("duelo-sync")}catch(e){}
+  function req(r){return new Promise(function(ok,no){r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error||new Error("storage error"))}})}
+  function open(){return new Promise(function(ok){
+    try{var o=indexedDB.open(DBN,1);
+      o.onupgradeneeded=function(){var d=o.result;d.createObjectStore("docs",{keyPath:"k"});d.createObjectStore("assets",{keyPath:"id"})};
+      o.onsuccess=function(){ok(o.result)};o.onerror=function(){ok(null)};o.onblocked=function(){ok(null)}
+    }catch(e){ok(null)}})}
+  function store(n,mode){return idb.transaction(n,mode).objectStore(n)}
+  function load(){
+    if(!idb)return Promise.resolve();
+    return req(store("docs","readonly").getAll()).then(function(rows){cols={};rows.forEach(function(r){(cols[r.c]=cols[r.c]||{})[r.id]=r.d})})
+  }
+  function url(id){
+    if(urls[id])return Promise.resolve(urls[id]);
+    var g=idb?req(store("assets","readonly").get(id)).then(function(r){return r&&r.blob}):Promise.resolve(memAssets[id]);
+    return g.then(function(b){if(b)urls[id]=URL.createObjectURL(b);return urls[id]||""})
+  }
+  function snap(c){
+    var m=cols[c]||{},ids=Object.keys(m);
+    return Promise.all(ids.map(function(id){var d=JSON.parse(JSON.stringify(m[id]));
+      if(d.assetId)return url(d.assetId).then(function(u){if(u)d.url=u;return{id:id,data:function(){return d}}});
+      return{id:id,data:function(){return d}}})).then(function(docs){return{docs:docs}})
+  }
+  function fire(c){(subs[c]||[]).forEach(function(f){snap(c).then(function(s){try{f(s)}catch(e){}})})}
+  function write(c,id,d,del){
+    var m=cols[c]=cols[c]||{};
+    if(del)delete m[id];else m[id]=d;
+    var p=idb?req(del?store("docs","readwrite").delete(c+"/"+id):store("docs","readwrite").put({k:c+"/"+id,c:c,id:id,d:d})):Promise.resolve();
+    return p.then(function(){fire(c);if(bc)try{bc.postMessage(c)}catch(e){}})
+  }
+  function rnd(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+  function doc(c,id){id=id||rnd();return{
+    id:id,
+    set:function(d){return write(c,id,JSON.parse(JSON.stringify(d)),false)},
+    update:function(d){var o=(cols[c]||{})[id];if(!o)return Promise.reject(new Error("not found"));var n=JSON.parse(JSON.stringify(o));for(var k in d)n[k]=d[k];return write(c,id,n,false)},
+    delete:function(){return write(c,id,null,true)}}}
+  var db={collection:function(c){return{doc:function(id){return doc(c,id)},onSnapshot:function(f){(subs[c]=subs[c]||[]).push(f);snap(c).then(f);return function(){}}}}};
+  var assets={
+    upload:function(f){var id="a"+rnd();
+      var p=idb?req(store("assets","readwrite").put({id:id,blob:f})):(memAssets[id]=f,Promise.resolve());
+      return p.then(function(){urls[id]=URL.createObjectURL(f);return{id:id,url:urls[id]}})},
+    delete:function(id){try{if(urls[id])URL.revokeObjectURL(urls[id])}catch(e){}delete urls[id];delete memAssets[id];return idb?req(store("assets","readwrite").delete(id)):Promise.resolve()}};
+  var user={id:function(){return"me"},canEdit:function(){return true},profiles:function(ids){var o={};ids.forEach(function(i){o[i]={name:"Creator"}});return Promise.resolve(o)}};
+  if(bc)bc.onmessage=function(e){load().then(function(){fire(e.data)})};
+  return{use:function(n){
+    if(!ready)ready=open().then(function(d){idb=d;return load()});
+    return ready.then(function(){return n==="db"?db:n==="assets"?assets:n==="user"?user:null})}};
+})();
+
+var S={loading:true,clikes:[],accts:[],videos:[],likes:[],follows:[],comments:[],views:[],vs:{},admin:false,me:null,db:null,assets:null,names:{},tab:"all",watch:null,chan:null,q:""};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ga(id){var a=S.accts.find(function(x){return x.id===id});if(!a&&S.mine&&S.mine.id===id)a=S.mine;return a||null}
+function nm(id){var a=ga(id);return a&&a.name||S.names[id]||"Creator"}
+function ago(t){var s=(Date.now()-t)/1e3;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";return Math.floor(s/86400)+" days ago"}
+function cnt(a,k,v){return a.filter(function(x){return x[k]===v}).length}
+function liked(v){return S.likes.some(function(l){return l.vid===v&&l.uid===S.me})}
+function following(c){return S.follows.some(function(f){return f.cid===c&&f.uid===S.me})}
+function vc(id){return cnt(S.views,"vid",id)}
+function canDel(v){return !!S.me&&v.uid===S.me}
+function cliked(id){return S.clikes.some(function(l){return l.cid===id&&l.uid===S.me})}
+function say(t,m){$("modal").innerHTML='<div class="modal"><div><b>'+esc(t)+'</b><div class="mu">'+esc(m)+'</div><button id="no">OK</button></div></div>';$("no").onclick=function(){$("modal").innerHTML=""}}
+function recView(id){if(!S.me||!S.db||S.vs[id])return;S.vs[id]=1;if(S.views.some(function(x){return x.vid===id&&x.uid===S.me}))return;S.db.collection("views").doc(id+"_"+S.me).set({vid:id,uid:S.me,t:Date.now()}).catch(function(){})}
+function openHash(){var m;try{m=/^#v-([a-z0-9]+)$/i.exec(location.hash||"")}catch(e){}if(m&&!S.hdone&&S.videos.some(function(v){return v.id===m[1]})){S.hdone=1;S.watch=m[1]}}
+function dp(id){var a=ga(id);var d=a&&a.dp;return typeof d==="string"&&d.indexOf("data:image/jpeg;base64,")===0?d:""}
+function av(id){var d=dp(id),a=ga(id),c=a&&/^#[0-9a-f]{6}$/i.test(a.col||"")?a.col:"";return'<span class="av"'+(c&&!d?' style="background:'+c+'"':"")+'>'+(d?'<img alt="" src="'+esc(d)+'">':esc(nm(id).charAt(0).toUpperCase()))+'</span>'}
+
+function acct(){return S.me?ga(S.me):null}
+function hdr(){var a=acct();$("accav").innerHTML=a?av(S.me):"";$("accn").textContent=a?a.name:"Sign up";$("acc").className=a?"accb":""}
+function shrink(f){return new Promise(function(ok,no){var r=new FileReader();r.onerror=function(){no()};r.onload=function(){var i=new Image();i.onerror=function(){no()};i.onload=function(){var s=Math.min(i.width,i.height),c=document.createElement("canvas");c.width=c.height=128;c.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,128,128);ok(c.toDataURL("image/jpeg",.82))};i.src=r.result};r.readAsDataURL(f)})}
+function toggleMenu(){var m=$("menu");if(m.innerHTML){m.innerHTML="";return}
+  m.innerHTML='<div class="menu"><button id="mc">My channel</button><button id="me">Edit profile</button></div>';
+  $("mc").onclick=function(){m.innerHTML="";S.watch=null;S.chan=S.me;render();scrollTo(0,0)};
+  $("me").onclick=function(){m.innerHTML="";acctModal()}}
+function dur(f){return new Promise(function(ok){var v=document.createElement("video"),u=URL.createObjectURL(f);v.preload="metadata";v.onloadedmetadata=function(){URL.revokeObjectURL(u);ok(v.duration||0)};v.onerror=function(){ok(0)};v.src=u})}
+function acctModal(){var a=acct(),pic=a?dp(S.me):"",col=a&&a.col||"";
+  var COLS=["#e5322d","#f7971e","#11998e","#2575fc","#6a11cb","#d63384","#16161a"];
+  $("modal").innerHTML='<div class="modal"><div><b style="font-size:18px">'+(a?"Edit profile":"Create your Duelo account")+'</b><div class="mu">Make your DP: upload a photo, take a selfie, or pick a colour for your letter.</div><div class="row"><span id="pv"></span><div style="display:grid;gap:8px"><button id="pb">'+(pic?"Change photo":"Upload photo")+'</button><button id="pc">Take selfie</button><button id="pr">Remove photo</button></div></div><input id="pf" type="file" accept="image/*" hidden><input id="ps" type="file" accept="image/*" capture="user" hidden><div class="mu">Letter colour</div><div class="row" id="sw"></div><input id="an" maxlength="24" placeholder="Channel name, e.g. designworld" value="'+esc(a?a.name:"")+'"><div class="msg" id="am"></div><div class="row"><button class="p" id="ay">'+(a?"Save":"Create account")+'</button><button id="no">'+(a?"Cancel":"Later")+'</button></div></div></div>';
+  function pv(){var n=$("an").value.trim()||"?";$("pv").innerHTML='<span class="av big2"'+(!pic&&col?' style="background:'+col+'"':"")+'>'+(pic?'<img alt="" src="'+esc(pic)+'">':esc(n.charAt(0).toUpperCase()))+'</span>'}
+  function sw(){$("sw").innerHTML=COLS.map(function(c){return'<button class="sw'+(c===col?" on":"")+'" data-col="'+c+'" style="background:'+c+'" aria-label="colour"></button>'}).join("");Array.prototype.forEach.call($("sw").children,function(b){b.onclick=function(){col=b.dataset.col;pic="";$("pb").textContent="Upload photo";sw();pv()}})}
+  pv();sw();$("an").oninput=pv;
+  $("pb").onclick=function(){$("pf").click()};$("pc").onclick=function(){$("ps").click()};
+  $("pr").onclick=function(){pic="";pv();$("pb").textContent="Upload photo"};
+  function pick(inp){var f=inp.files[0];if(!f)return;shrink(f).then(function(d){pic=d;pv();$("pb").textContent="Change photo";$("am").textContent=""}).catch(function(){$("am").textContent="Could not read that image."})}
+  $("pf").onchange=function(){pick($("pf"))};$("ps").onchange=function(){pick($("ps"))};
+  $("no").onclick=function(){$("modal").innerHTML=""};
+  $("ay").onclick=function(){var n=$("an").value.trim(),m=$("am");
+    
+    if(n.length<2)return m.textContent="Use at least 2 characters.";
+    if(S.accts.some(function(x){return x.id!==S.me&&String(x.name).toLowerCase()===n.toLowerCase()}))return m.textContent="That name is taken.";
+    $("ay").disabled=true;m.textContent="Saving…";
+    var rec={name:n,dp:pic,col:col,created:a?a.created:Date.now()};
+    S.db.collection("accounts").doc(S.me).set(rec).then(function(){var r={name:rec.name,dp:rec.dp,col:rec.col,created:rec.created,id:S.me};S.mine=r;S.accts=S.accts.filter(function(x){return x.id!==S.me}).concat([r]);$("modal").innerHTML="";render()}).catch(function(err){$("ay").disabled=false;m.textContent="Could not save"+(err&&(err.code||err.message)?" ("+(err.code||err.message)+")":"")+"."})}
+}
+function adInit(v,pt,pl){
+  var m=$("mv"),w=$("vw");
+  if(v.kind==="short"){m.play().catch(function(){});return}
+  if(!S.ad||S.ad.id!==v.id)S.ad={id:v.id,t0:Date.now(),done:false,n:Math.floor(Math.random()*ADS.length)};
+  if(S.ad.done){if(pt)m.currentTime=pt;if(!pt||pl)m.play().catch(function(){});return}
+  var A=ADS[S.ad.n];
+  w.insertAdjacentHTML("beforeend",'<div class="ad" id="ad" style="background:'+A.bg+'"><span class="adb">Ad</span><div><div class="adh">'+A.h+'</div><div>'+A.t+'</div></div><div class="adf"><span id="adt"></span><button id="ads" disabled>Skip ad</button></div></div>');
+  function end(){clearInterval(S.adT);S.ad.done=true;var a=$("ad");if(a)a.remove();m.play().catch(function(){})}
+  function tick(){var e=(Date.now()-S.ad.t0)/1e3,l=Math.ceil(8-e);if(l<=0)return end();$("adt").textContent="Video starts in "+l+"s";if(e>=5){var b=$("ads");b.disabled=false;b.textContent="Skip ad ▸"}}
+  $("ads").onclick=end;tick();S.adT=setInterval(tick,500);
+}
+function sbHtml(v){var l=liked(v.id),f=following(v.uid),del=canDel(v),nc=cnt(S.comments,"vid",v.id);
+  return'<div class="ov"><b data-c="'+esc(v.uid)+'" style="cursor:pointer">@'+esc(nm(v.uid))+'</b><div>'+esc(v.title)+'</div><div style="font-size:12px;opacity:.85">'+vc(v.id)+' views</div></div><div class="side"><button data-l="'+esc(v.id)+'" class="'+(l?"on":"")+'">'+(l?"♥":"♡")+'<br>'+cnt(S.likes,"vid",v.id)+'</button><button data-v="'+esc(v.id)+'">💬<br>'+nc+'</button><button data-sh="'+esc(v.id)+'">↗<br>Share</button>'+(del?'<button data-d="'+esc(v.id)+'">Delete</button>':'<button data-f="'+esc(v.uid)+'" class="'+(f?"on":"p")+'">'+(f?"✓":"+")+'</button>')+'</div>'}
+function renderShorts(){
+  var list=S.videos.filter(function(v){return v.kind==="short"}),app=$("app"),k=list.map(function(v){return v.id}).join();
+  if(!list.length){app.innerHTML='<div class="empty">No shorts yet. Upload the first one!</div>';return}
+  var box=$("shorts");
+  if(box&&box.dataset.k===k){list.forEach(function(v){var e=box.querySelector('[data-s="'+v.id+'"]');if(e)e.innerHTML=sbHtml(v)});return}
+  if(S.io)S.io.disconnect();
+  app.innerHTML='<div class="shorts" id="shorts" data-k="'+esc(k)+'">'+list.map(function(v){return'<section class="sh"><video loop playsinline preload="metadata" muted src="'+esc(v.url)+'"></video><div class="sb" data-s="'+esc(v.id)+'">'+sbHtml(v)+'</div></section>'}).join("")+'</div>';
+  S.io=new IntersectionObserver(function(es){es.forEach(function(e){var m=e.target.querySelector("video");if(e.intersectionRatio>.6){m.muted=!S.unm;m.play().catch(function(){});var sd=e.target.querySelector("[data-s]");if(sd)recView(sd.dataset.s)}else{m.pause();m.currentTime=0}})},{root:$("shorts"),threshold:[0,.6]});
+  Array.prototype.forEach.call(app.querySelectorAll(".sh"),function(s){S.io.observe(s)});
+}
+function render(){
+  var app=$("app");clearInterval(S.adT);hdr();
+  if(!S.db){app.innerHTML=S.loading?'<div class="empty">Loading Duelo…</div>':'<div class="empty">Duelo could not start because this browser blocks local storage. Try another browser (Chrome, Edge, Firefox, Safari) and turn off private mode.<br><br><button class="p" id="rt">Retry</button></div>';return}
+  if(S.watch){var v=S.videos.find(function(x){return x.id===S.watch});if(v)return renderWatch(v);S.watch=null}
+  var list=S.videos.slice(), title="";
+  if(S.tab==="sh"&&!S.chan)return renderShorts();
+  if(S.chan){list=list.filter(function(v){return v.uid===S.chan});title=renderChan()}
+  else if(S.tab==="fol")list=list.filter(function(v){return following(v.uid)});
+  else if(S.tab==="mine")list=list.filter(function(v){return v.uid===S.me});
+  if(S.q)list=list.filter(function(v){return(v.title+" "+v.desc+" "+nm(v.uid)).toLowerCase().indexOf(S.q)>-1});
+  var h=title+(list.length?'<div class="grid">'+list.map(function(v){
+    return'<div class="card" data-v="'+esc(v.id)+'"><div style="position:relative"><video class="th" preload="metadata" muted playsinline src="'+esc(v.url)+'#t=0.5"></video>'+(v.kind==="short"?'<span class="adb" style="position:absolute;left:8px;top:8px">SHORT</span>':"")+'</div><div class="row" style="margin-top:8px;flex-wrap:nowrap;align-items:flex-start">'+av(v.uid)+'<div><h3 style="margin-top:0">'+esc(v.title)+'</h3><div class="mu">'+esc(nm(v.uid))+' · '+vc(v.id)+' views · '+cnt(S.likes,"vid",v.id)+' likes · '+ago(v.created)+(v.remixOf?' · Remix':'')+((S.tab==="mine"||S.chan===S.me)&&canDel(v)?'<div><button class="cbtn" data-d="'+esc(v.id)+'" style="margin-top:6px">Delete</button></div>':'')+'</div></div></div></div>'}).join("")+'</div>'
+    :'<div class="empty">'+(S.tab==="fol"&&!S.chan?"Follow creators to see their videos here.":"No videos yet. Be the first to upload!")+'</div>');
+  app.innerHTML=h;
+}
+function renderChan(){
+  var c=S.chan,me=c===S.me;
+  return'<div class="row" style="margin:12px 0 20px">'+av(c).replace('class="av"','class="av big2"')+'<div><b style="font-size:20px">'+esc(nm(c))+'</b><div class="mu">'+cnt(S.follows,"cid",c)+' followers · '+cnt(S.videos,"uid",c)+' videos</div></div><div class="sp"></div>'+(me?'<button id="ep">Edit profile</button>':'<button data-f="'+esc(c)+'" class="'+(following(c)?"on":"p")+'">'+(following(c)?"Following":"Follow")+'</button>')+'</div>';
+}
+function cmHtml(v){
+  var owner=v.uid===S.me;
+  var list=S.comments.filter(function(c){return c.vid===v.id}).sort(function(a,b){var pa=v.pin===a.id?1:0,pb=v.pin===b.id?1:0;return pb-pa||b.created-a.created});
+  return'<div style="margin-top:20px"><b>'+list.length+' comment'+(list.length===1?"":"s")+'</b><div class="row" style="margin:10px 0;align-items:flex-start;flex-wrap:nowrap"><textarea id="ci" rows="2" maxlength="500" placeholder="Add a comment…"></textarea><button class="p" data-cp="'+esc(v.id)+'">Post</button></div><div class="msg" id="cm"></div>'+(list.length?list.map(function(c){
+    var pinned=v.pin===c.id,cl=cliked(c.id),n=cnt(S.clikes,"cid",c.id),canC=S.me&&(c.uid===S.me||owner);
+    return'<div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin:12px 0">'+av(c.uid)+'<div style="min-width:0;flex:1">'+(pinned?'<div class="mu">📌 Pinned by creator</div>':"")+'<b>'+esc(nm(c.uid))+'</b> <span class="mu">'+ago(c.created)+'</span><div style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(c.text)+'</div><div class="row" style="gap:6px;margin-top:4px"><button class="cbtn '+(cl?"on":"")+'" data-cl="'+esc(c.id)+'">'+(cl?"♥":"♡")+' '+n+'</button>'+(owner?'<button class="cbtn" data-pn="'+esc(c.id)+'" data-pv="'+esc(v.id)+'">'+(pinned?"Unpin":"📌 Pin")+'</button>':"")+(canC?'<button class="cbtn" data-cd="'+esc(c.id)+'">Delete</button>':"")+'</div></div></div>'}).join(""):'<div class="mu">No comments yet. Start the conversation.</div>')+'</div>'}
+function renderWatch(v){
+  var ov=$("mv"),same=S.wid===v.id,pt=ov&&same?ov.currentTime:0,pl=!!ov&&!ov.paused;
+  var ci=$("ci"),cd=ci&&same?ci.value:"",cf=!!ci&&same&&document.activeElement===ci,cs=ci?ci.selectionStart:0;S.wid=v.id;
+  var l=liked(v.id),f=following(v.uid),mine=v.uid===S.me;
+  var ro=v.remixOf?S.videos.find(function(x){return x.id===v.remixOf}):null;
+  var rt=v.remixOf?'<div class="mu" style="margin-top:6px">🔁 Remix of '+(ro?'<b style="cursor:pointer;color:var(--tx)" data-v="'+esc(ro.id)+'">'+esc(ro.title)+'</b>':'a video that was deleted')+'</div>':"";
+  var nr=cnt(S.videos,"remixOf",v.id);
+  $("app").innerHTML='<div class="watch" style="max-width:960px;margin:12px auto"><div class="vw" id="vw"><video id="mv" controls playsinline src="'+esc(v.url)+'"></video></div><h2 style="margin:12px 0 8px">'+esc(v.title)+'</h2>'+rt+'<div class="row" style="margin-top:8px"><span class="row" style="cursor:pointer" data-c="'+esc(v.uid)+'">'+av(v.uid)+'<span><b>'+esc(nm(v.uid))+'</b><div class="mu">'+cnt(S.follows,"cid",v.uid)+' followers</div></span></span>'+(mine?"":'<button data-f="'+esc(v.uid)+'" class="'+(f?"on":"p")+'">'+(f?"Following":"Follow")+'</button>')+'<div class="sp"></div><button data-l="'+esc(v.id)+'" class="'+(l?"on":"")+'">'+(l?"♥ Liked":"♡ Like")+' · '+cnt(S.likes,"vid",v.id)+'</button><button data-sh="'+esc(v.id)+'">↗ Share</button><button data-rm="'+esc(v.id)+'">🔁 Remix'+(nr?' · '+nr:"")+'</button>'+(canDel(v)?'<button data-d="'+esc(v.id)+'">Delete</button>':"")+'</div><div class="box"><span class="mu">'+vc(v.id)+' views · '+ago(v.created)+'</span>\n'+esc(v.desc||"No description.")+'</div>'+cmHtml(v)+'</div>';
+  if(cd){var n=$("ci");n.value=cd;if(cf){n.focus();try{n.setSelectionRange(cs,cs)}catch(e){}}}
+  adInit(v,pt,pl);recView(v.id);
+}
+function setTab(t){S.tab=t;S.chan=null;S.watch=null;$("tAll").className=t==="all"?"on":"";$("tSh").className=t==="sh"?"on":"";$("tFol").className=t==="fol"?"on":"";$("tMine").className=t==="mine"?"on":"";render()}
+
+document.addEventListener("click",function(e){
+  if(!(e.target.closest&&e.target.closest("#acc,#menu"))&&$("menu"))$("menu").innerHTML="";
+  if(e.target.id==="ep")return acctModal();if(e.target.id==="rt")return location.reload();
+  var sv=e.target.closest&&e.target.closest(".sh video");if(sv){S.unm=true;sv.muted=false;sv.paused?sv.play():sv.pause();return}
+  var t=e.target.closest("[data-v],[data-f],[data-l],[data-c],[data-d],[data-sh],[data-rm],[data-cp],[data-cd],[data-cl],[data-pn]");if(!t||!S.db)return;
+  var d=t.dataset;
+  if((d.l||d.f||d.rm||d.cp||d.cl||d.pn)&&!acct())return acctModal();
+  if(d.v){S.watch=d.v;render();scrollTo(0,0)}
+  else if(d.c){S.watch=null;S.chan=d.c;render()}
+  else if(d.l){var id=d.l+"_"+S.me,r=S.db.collection("likes").doc(id);liked(d.l)?r.delete():r.set({vid:d.l,uid:S.me})}
+  else if(d.f){var fid=S.me+"_"+d.f,fr=S.db.collection("follows").doc(fid);following(d.f)?fr.delete():fr.set({uid:S.me,cid:d.f})}
+  else if(d.sh)shareVideo(d.sh);
+  else if(d.rm){var ov=S.videos.find(function(x){return x.id===d.rm});if(ov)openUpload(ov)}
+  else if(d.cp)postComment(d.cp);
+  else if(d.cl){var cc=S.comments.find(function(x){return x.id===d.cl});if(!cc)return;var cr=S.db.collection("clikes").doc(d.cl+"_"+S.me);cliked(d.cl)?cr.delete():cr.set({cid:d.cl,vid:cc.vid,uid:S.me})}
+  else if(d.pn){var pv=S.videos.find(function(x){return x.id===d.pv});if(!pv||pv.uid!==S.me)return;S.db.collection("videos").doc(pv.id).update({pin:pv.pin===d.pn?"":d.pn}).catch(function(){say("Could not pin","Please try again.")})}
+  else if(d.cd){var dc=S.comments.find(function(x){return x.id===d.cd}),dv=dc&&S.videos.find(function(x){return x.id===dc.vid});if(!dc||!S.me||!(dc.uid===S.me||(dv&&dv.uid===S.me)))return;S.db.collection("comments").doc(d.cd).delete().catch(function(){say("Could not delete","You can only delete your own comments.")})}
+  else if(d.d)confirm_(d.d);
+});
+function confirm_(id){
+  var v=S.videos.find(function(x){return x.id===id});if(!v||!canDel(v))return false;
+  $("modal").innerHTML='<div class="modal"><div><b>Delete this video?</b><div class="mu">'+esc(v.title)+'<br>This also removes its comments, likes and views. This cannot be undone.</div><div class="msg" id="dm"></div><div class="row"><button class="p" id="yes">Delete</button><button id="no">Cancel</button></div></div></div>';
+  $("no").onclick=function(){$("modal").innerHTML=""};
+  $("yes").onclick=function(){$("yes").disabled=true;$("dm").textContent="Deleting…";delVideo(v).then(function(){$("modal").innerHTML="";S.watch=null;S.wid=null;render()}).catch(function(err){$("yes").disabled=false;$("dm").textContent="Could not delete"+(err&&(err.code||err.message)?" ("+(err.code||err.message)+")":"")+"."})};
+  return false;
+}
+function delVideo(v){
+  var db=S.db,id=v.id;if(v.uid!==S.me)return Promise.reject(new Error("only the uploader can delete"));
+  return db.collection("videos").doc(id).delete().then(function(){
+    var jobs=[];
+    S.comments.filter(function(c){return c.vid===id}).forEach(function(c){jobs.push(db.collection("comments").doc(c.id).delete())});
+    S.clikes.filter(function(c){return c.vid===id}).forEach(function(c){jobs.push(db.collection("clikes").doc(c.id).delete())});
+    S.likes.filter(function(c){return c.vid===id}).forEach(function(c){jobs.push(db.collection("likes").doc(c.id).delete())});
+    S.views.filter(function(c){return c.vid===id}).forEach(function(c){jobs.push(db.collection("views").doc(c.id).delete())});
+    if(v.assetId&&S.assets&&S.assets.delete)jobs.push(S.assets.delete(v.assetId));
+    return Promise.all(jobs.map(function(p){return Promise.resolve(p).catch(function(){})}));
+  });
+}
+function postComment(id){
+  var ci=$("ci");if(!ci)return;var t=ci.value.trim();if(!t)return;
+  ci.value="";
+  S.db.collection("comments").doc().set({vid:id,uid:S.me,text:t.slice(0,500),created:Date.now()}).catch(function(err){var c=$("ci");if(c)c.value=t;var m=$("cm");if(m)m.textContent="Could not post"+(err&&(err.code||err.message)?" ("+(err.code||err.message)+")":"")+"."});
+}
+function shareVideo(id){
+  var v=S.videos.find(function(x){return x.id===id});if(!v)return;var url=BASE+"#v-"+id;
+  $("modal").innerHTML='<div class="modal"><div><b style="font-size:18px">Share video</b><div class="mu">'+esc(v.title)+'</div><input id="su" readonly value="'+esc(url)+'"><div class="mu">This link opens the video on this device and browser.</div><div class="msg" id="sm"></div><div class="row"><button class="p" id="sc">Copy link</button>'+(navigator.share?'<button id="ss">Share…</button>':"")+'<button id="no">Close</button></div></div></div>';
+  $("no").onclick=function(){$("modal").innerHTML=""};
+  function ok(){$("sm").textContent="Link copied!"}
+  function fb(){var i=$("su");i.focus();i.select();var r=false;try{r=document.execCommand("copy")}catch(e){}$("sm").textContent=r?"Link copied!":"Select the link and copy it."}
+  $("sc").onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,fb);else fb()};
+  if($("ss"))$("ss").onclick=function(){navigator.share({title:v.title,url:url}).catch(function(){})};
+}
+$("home").onclick=function(){setTab("all")};
+$("tAll").onclick=function(){setTab("all")};$("tSh").onclick=function(){setTab("sh")};$("acc").onclick=function(){if(!S.db)return;if(!acct())return acctModal();toggleMenu()};$("tFol").onclick=function(){setTab("fol")};$("tMine").onclick=function(){setTab("mine")};
+$("q").oninput=function(e){S.q=e.target.value.trim().toLowerCase();S.watch=null;render()};
+
+$("up").onclick=function(){openUpload(null)};
+function openUpload(rm){
+  if(S.db&&!acct())return acctModal();
+  if(!S.db||!S.assets){$("modal").innerHTML='<div class="modal"><div><b>Uploading is not available for you yet.</b><div class="mu">Your browser blocked storage. Try another browser and turn off private mode.</div><button id="no">OK</button></div></div>';$("no").onclick=function(){$("modal").innerHTML=""};return}
+  $("modal").innerHTML='<div class="modal"><div><b style="font-size:18px">'+(rm?"Remix a video":"Upload a video")+'</b>'+(rm?'<div class="mu">🔁 Remix of “'+esc(rm.title)+'” by '+esc(nm(rm.uid))+'. Upload your own take; it will link back to the original.</div>':"")+'<input id="ut" maxlength="100" placeholder="Title"><textarea id="ud" rows="3" maxlength="1000" placeholder="Description"></textarea><select id="uk"><option value="long">Long video (ad plays first)</option><option value="short">Short (max 60 s, no ad)</option></select><input id="uf" type="file" accept="video/*"><div class="msg" id="um">Max 20 MB per video.</div><div class="row"><button class="p" id="go">Publish</button><button id="no">Cancel</button></div></div></div>';
+  if(rm){$("ut").value=("Remix: "+rm.title).slice(0,100);$("uk").value=rm.kind==="short"?"short":"long"}
+  $("no").onclick=function(){$("modal").innerHTML=""};
+  $("go").onclick=function(){
+    var t=$("ut").value.trim(),f=$("uf").files[0],m=$("um");
+    if(!t)return m.textContent="Please add a title.";
+    if(!f)return m.textContent="Please choose a video file.";
+    if(f.size>20*1048576)return m.textContent="That file is over 20 MB.";
+    var k=$("uk").value;$("go").disabled=true;m.textContent="Checking video…";
+    dur(f).then(function(d){if(k==="short"&&d>61)throw new Error("Shorts must be 60 seconds or less.");m.textContent="Uploading "+(f.size/1048576).toFixed(1)+" MB… please keep this window open.";return S.assets.upload(f)}).then(function(r){
+      var rec={title:t,desc:$("ud").value.trim(),url:r.url,assetId:r.id,uid:S.me,kind:k,created:Date.now()};
+      if(rm)rec.remixOf=rm.id;
+      return S.db.collection("videos").doc().set(rec);
+    }).then(function(){$("modal").innerHTML="";S.watch=null;setTab(k==="short"?"sh":"all")}).catch(function(err){$("go").disabled=false;m.textContent="Upload failed: "+(err&&(err.code||err.message)||"try again")+""});
+  };
+}
+
+function loadNames(){
+  var ids={};S.videos.forEach(function(v){ids[v.uid]=1});S.comments.forEach(function(c){ids[c.uid]=1});if(S.chan)ids[S.chan]=1;
+  var miss=Object.keys(ids).filter(function(i){return!S.names[i]});if(!miss.length||!S.user)return;
+  S.user.profiles(miss).then(function(p){miss.forEach(function(i){S.names[i]=(p[i]&&p[i].name)||"Creator"});render()}).catch(function(){});
+}
+function sub(col,key,after){
+  var timer=setTimeout(function(){},10000);
+  S.db.collection(col).onSnapshot(function(s){clearTimeout(timer);S[key]=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});if(after)after();render()},function(){clearTimeout(timer)});
+}
+function boot(){
+  function u(n){return Promise.race([Promise.resolve().then(function(){return LOCAL.use(n)}).catch(function(){return null}),new Promise(function(ok){setTimeout(function(){ok(null)},8000)})])}
+  Promise.all([u("db"),u("user"),u("assets")]).then(function(r){
+    S.db=r[0];S.user=r[1];S.assets=r[2];S.loading=false;
+    if(!S.db)return render();
+    return Promise.resolve(S.user?S.user.id():null).then(function(id){S.me=id;
+      sub("videos","videos",function(){S.videos.sort(function(a,b){return b.created-a.created});openHash();loadNames()});
+      sub("likes","likes");sub("clikes","clikes");sub("follows","follows");sub("views","views");sub("comments","comments",loadNames);
+      Promise.resolve(S.user&&S.user.canEdit?S.user.canEdit():false).then(function(a){S.admin=!!a;render()}).catch(function(){});
+      sub("accounts","accts",function(){if(!S.asked&&!acct()){S.asked=1;acctModal()}});
+    });
+  }).catch(function(){S.loading=false;render()});
+}
+window.addEventListener("hashchange",function(){S.hdone=0;openHash();render()});
+boot();
+})();
+</script>
+</body>
+</html>
